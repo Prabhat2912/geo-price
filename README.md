@@ -4,7 +4,7 @@
 
 [![npm: client](https://img.shields.io/npm/v/%40geo-price%2Fclient?label=%40geo-price%2Fclient)](https://www.npmjs.com/package/@geo-price/client)
 [![npm: server](https://img.shields.io/npm/v/%40geo-price%2Fserver?label=%40geo-price%2Fserver)](https://www.npmjs.com/package/@geo-price/server)
-[![license: ISC](https://img.shields.io/npm/l/%40geo-price%2Fserver)](https://github.com/Prabhat2912/geo-price/blob/main/LICENSE)
+[![license: ISC](https://img.shields.io/npm/l/%40geo-price%2Fserver)](https://www.npmjs.com/package/@geo-price/server)
 
 `geo-price` is a framework-independent TypeScript SDK for showing
 country-specific prices and creating server-controlled checkout orders.
@@ -59,6 +59,22 @@ npm install @geo-price/client
 # Backend-only integration
 npm install @geo-price/server
 ```
+
+## Try the pricing lookup locally
+
+You can check the server package without browser geolocation or a payment provider. In a test project with `@geo-price/server` installed, create `example.mjs`:
+
+```js
+import { definePricing, lookupPrice } from '@geo-price/server';
+
+const config = definePricing({
+  premium: { IN: { amount: 19900, currency: 'INR' } },
+});
+const price = lookupPrice(config, 'premium', 'IN');
+console.log(price?.amount, price?.currencyCode);
+```
+
+Run `node example.mjs`. The illustrative configured price is 19900 minor units in INR (₹199.00). No real visitor location is needed.
 
 ## How it works
 
@@ -338,7 +354,7 @@ interface GeoPriceClient {
 
 `Price` includes `productId`, `countryCode`, `currencyCode`, `amount`,
 and the formatted `major` value. See the
-[`@geo-price/client` README](./packages/client/README.md) for fallback
+[`@geo-price/client` package documentation](https://www.npmjs.com/package/@geo-price/client) for fallback
 configuration, cookies, CORS, and custom country resolvers.
 
 ## Server API
@@ -353,16 +369,16 @@ The server package exports helpers for:
 - currency metadata and minor-unit conversion; and
 - development-only in-memory sessions.
 
-See the [`@geo-price/server` README](./packages/server/README.md) for
+See the [`@geo-price/server` package documentation](https://www.npmjs.com/package/@geo-price/server) for
 complete API examples and integration details.
 
 ## Development
 
-Clone the repository and install dependencies:
+The public repository currently contains documentation and project metadata, not the complete package source or validation scripts. The published SDK can be installed from npm (see Installation). Building both packages from source and running the checks below require a complete source checkout.
+
+With a complete source checkout, install dependencies:
 
 ```bash
-git clone https://github.com/Prabhat2912/geo-price.git
-cd geo-price
 npm install
 ```
 
@@ -378,10 +394,7 @@ Run the repository checks:
 npm run check
 ```
 
-The checks cover country resolution, regional pricing, sessions, and
-checkout behavior. The package build outputs are written to each
-package's `dist/` directory and are excluded from the published source
-repository workflow.
+The declared check scripts are intended to exercise country resolution, pricing and API behavior. They are not included in the current public checkout.
 
 ## Contributing
 
@@ -392,4 +405,4 @@ for behavior changes where practical.
 
 ## License
 
-ISC
+The published packages declare ISC. See their npm package pages for package metadata.
